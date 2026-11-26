@@ -1,6 +1,7 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import Field, SecretStr
 from pathlib import Path
+from functools import lru_cache
 
 ENV_FILE = Path(__file__).resolve().parents[1] / ".env"
 
@@ -31,4 +32,9 @@ class Settings(BaseSettings):
     )
 
 
-config = Settings()
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
+
+
+config = get_settings()
