@@ -6,6 +6,7 @@ import asyncio
 from server.ai.agent import create_agent
 from server.ai.memory import create_ai_memory
 from server.errors import require_error
+from server.external.database import async_engine
 from server.middleware import require_middleware
 from server.router.auth import auth_router
 from server.router.chat import chat_router
@@ -26,6 +27,8 @@ async def lifespan(app: FastAPI):
         app.state.agent = create_agent(checkpointer=checkpointer, store=store)
 
         yield
+
+        await async_engine.dispose()
 
 
 app = FastAPI(
