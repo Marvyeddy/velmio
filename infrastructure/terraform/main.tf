@@ -112,6 +112,11 @@ resource "aws_instance" "velmio" {
 
   user_data_replace_on_change = false
 
+  lifecycle {
+    ignore_changes  = [ami]
+    prevent_destroy = true
+  }
+
   root_block_device {
     volume_size           = var.root_volume_size
     volume_type           = "gp3"
